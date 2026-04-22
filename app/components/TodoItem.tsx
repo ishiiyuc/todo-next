@@ -22,15 +22,22 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }: Props) {
     setEditing(false);
   };
 
-  const handleEditKeyDown = (e: React.KeyboardEvent) => {
+  const handleEditKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Escape") {
       setEditText(todo.text);
+      setEditing(false);
+    }
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      const trimmed = editText.trim();
+      if (!trimmed) return;
+      onEdit(todo.id, trimmed);
       setEditing(false);
     }
   };
 
   return (
-    <li className="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 group">
+    <li className="flex items-start gap-3 p-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 group">
       <input
         type="checkbox"
         checked={todo.completed}
@@ -39,14 +46,14 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }: Props) {
       />
 
       {editing ? (
-        <form onSubmit={handleEditSubmit} className="flex-1 flex gap-2">
-          <input
+        <form onSubmit={handleEditSubmit} className="flex-1 flex gap-2 items-end">
+          <textarea
             autoFocus
-            type="text"
             value={editText}
             onChange={(e) => setEditText(e.target.value)}
             onKeyDown={handleEditKeyDown}
-            className="flex-1 px-2 py-1 rounded border border-blue-400 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            rows={Math.max(2, editText.split("\n").length)}
+            className="flex-1 px-2 py-1 rounded border border-blue-400 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
           />
           <button
             type="submit"
@@ -65,7 +72,7 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }: Props) {
       ) : (
         <span
           onDoubleClick={() => setEditing(true)}
-          className={`flex-1 cursor-default select-none ${todo.completed ? "line-through text-gray-400 dark:text-gray-500" : "text-gray-800 dark:text-gray-100"}`}
+          className={`flex-1 cursor-default select-none whitespace-pre-wrap ${todo.completed ? "line-through text-gray-400 dark:text-gray-500" : "text-gray-800 dark:text-gray-100"}`}
         >
           {todo.text}
         </span>

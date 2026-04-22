@@ -17,14 +17,25 @@ export default function TodoInput({ onAdd }: Props) {
     setText("");
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      onAdd(trimmed);
+      setText("");
+    }
+  };
+
   return (
-    <form onSubmit={handleSubmit} className="flex gap-2">
-      <input
-        type="text"
+    <form onSubmit={handleSubmit} className="flex gap-2 items-end">
+      <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="新しいタスクを入力..."
-        className="flex-1 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        onKeyDown={handleKeyDown}
+        placeholder="新しいタスクを入力... (Shift+Enterで改行)"
+        rows={2}
+        className="flex-1 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
       />
       <button
         type="submit"
