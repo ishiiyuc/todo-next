@@ -3,7 +3,14 @@
     "allow": [
       "Bash(npx create-next-app@latest *)",
       "Bash(npm run *)",
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "Bash(gh repo *)",
+      "Bash(git remote *)",
+      "Bash(gh auth *)",
+      "Bash(git push *)",
+      "Bash(git *)",
+      "Bash(npm install *)",
+      "Bash(npm test *)"
     ]
   }
 }
